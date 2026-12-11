@@ -4,6 +4,8 @@ Tienda de helados completa, lista para vender: catálogo con fotos, carrito, reg
 
 Funciona **sin instalar nada** en modo demostración y se conecta a **Supabase** (PostgreSQL + Auth + Storage) cuando quieras pasar a producción. El sitio se publica gratis con **GitHub Pages** y se puede abrir desde celular, tablet o computadora.
 
+🔗 **Demo en vivo:** <https://zamoranob.github.io/HELADERIA-/>
+
 ---
 
 ## ✨ Qué incluye
