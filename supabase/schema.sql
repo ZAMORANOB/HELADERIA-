@@ -16,7 +16,10 @@ create table if not exists public.profiles (
   creado_en timestamptz not null default now()
 );
 
--- Crea el perfil automáticamente cuando alguien se registra
+-- Crea el perfil automáticamente cuando alguien se registra.
+-- Nota: si el proyecto de Supabase también aloja otras aplicaciones, este
+-- trigger convive con ellas: usa un nombre propio y nunca bloquea un registro
+-- de usuario aunque falle la creación del perfil.
 create or replace function public.handle_new_user()
 returns trigger
 language plpgsql
@@ -33,11 +36,14 @@ begin
   )
   on conflict (id) do nothing;
   return new;
+exception
+  when others then
+    return new;
 end;
 $$;
 
-drop trigger if exists on_auth_user_created on auth.users;
-create trigger on_auth_user_created
+drop trigger if exists heladeria_on_auth_user_created on auth.users;
+create trigger heladeria_on_auth_user_created
   after insert on auth.users
   for each row execute function public.handle_new_user();
 

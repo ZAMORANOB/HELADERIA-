@@ -2,9 +2,10 @@
 
 Tienda de helados completa, lista para vender: catálogo con fotos, carrito, registro de clientes al finalizar el pedido y un panel de administración con ventas, inventario y estadísticas de ganancias y pérdidas.
 
-Funciona **sin instalar nada** en modo demostración y se conecta a **Supabase** (PostgreSQL + Auth + Storage) cuando quieras pasar a producción. El sitio se publica gratis con **GitHub Pages** y se puede abrir desde celular, tablet o computadora.
+Ya está **conectada a Supabase** (PostgreSQL + Auth + Storage): los pedidos, el stock y las estadísticas se comparten entre todos los dispositivos. También incluye un modo demostración automático por si algún día quitas la configuración. El sitio se publica gratis con **GitHub Pages**.
 
-🔗 **Demo en vivo:** <https://zamoranob.github.io/HELADERIA-/>
+🔗 **Tienda en vivo:** <https://zamoranob.github.io/HELADERIA-/>
+🔐 **Panel de administración:** <https://zamoranob.github.io/HELADERIA-/admin.html>
 
 ---
 
@@ -29,16 +30,18 @@ Funciona **sin instalar nada** en modo demostración y se conecta a **Supabase**
 
 ---
 
-## 🚀 Pruébalo ahora (modo demostración)
+## 🚀 Pruébalo ahora
 
-No necesitas configurar nada. Abre `index.html` en el navegador:
+La tienda publicada ya usa **Supabase**, así que cualquier pedido hecho desde un celular aparece en el panel desde la computadora.
 
 | Acceso | Correo | Contraseña |
 |---|---|---|
-| Panel de administración | `admin@cremosa.demo` | `admin123` |
-| Cliente de prueba | `cliente@demo.com` | `cliente123` |
+| Panel de administración | `admin@heladeriacremosa.com` | Entregada aparte por seguridad |
+| Cliente | Se registra al confirmar su primer pedido | — |
 
-En modo demo los datos se guardan en el `localStorage` del navegador. Puedes crear productos, registrar pedidos, mover el inventario y ver las estadísticas; todo queda en ese dispositivo.
+> La contraseña del administrador se comparte fuera de este repositorio. Puedes cambiarla cuando quieras en **Supabase → Authentication → Users**.
+>
+> Los datos de demostración (productos, pedidos y usuarios de prueba) siguen disponibles si `js/config.js` vuelve a tener los valores de ejemplo.
 
 > Para probar con un servidor local (recomendado):
 >

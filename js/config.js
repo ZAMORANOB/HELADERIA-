@@ -10,8 +10,8 @@ window.HC_CONFIG = {
      3. Copia "Project URL" y "anon public key" aquí.
      Mientras estos valores sigan siendo los de ejemplo, la web
      funciona en MODO DEMO (los datos se guardan en tu navegador). */
-  SUPABASE_URL: "https://TU-PROYECTO.supabase.co",
-  SUPABASE_ANON_KEY: "TU_ANON_KEY",
+  SUPABASE_URL: "https://mukhwiqkdhrvmdyzndnz.supabase.co",
+  SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im11a2h3aXFrZGhydm1keXpuZG56Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk3NDA1ODMsImV4cCI6MjEwNTMxNjU4M30.CpW3F-50APOQaRKnnRLBZWsPFR4SZNEh0xpcjzBapYA",
 
   /* --- Datos del negocio ----------------------------------- */
   NEGOCIO: {
