@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#3B2417">
+  <title>Panel de administración · Heladería Cremosa</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%A6%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body class="admin-body">
+
+  <!-- LOGIN DEL PANEL -->
+  <div class="admin-login" id="adminLogin">
+    <div class="login-card">
+      <a class="brand login-brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">🍦</span>
+        <span class="brand-text"><strong>Heladería Cremosa</strong><small>panel de administración</small></span>
+      </a>
+
+      <span class="eyebrow">Solo personal autorizado</span>
+      <h1>Bienvenido de nuevo</h1>
+      <p class="login-lead">Ingresa con tu cuenta de administrador para gestionar ventas, inventario y ganancias.</p>
+
+      <form id="adminLoginForm" class="form">
+        <label>Correo electrónico
+          <input type="email" id="adminEmail" autocomplete="email" placeholder="admin@tunegocio.com" required>
+        </label>
+        <label>Contraseña
+          <input type="password" id="adminPassword" autocomplete="current-password" placeholder="••••••" required>
+        </label>
+        <p class="form-error" id="adminLoginError" role="alert"></p>
+        <button type="submit" class="btn btn-primary btn-block btn-lg" id="adminLoginBtn">Ingresar al panel</button>
+      </form>
+
+      <div class="demo-hint" id="demoHint" hidden>
+        <p><strong>Modo demo</strong> · Prueba con la cuenta de administrador:</p>
+        <code>admin@cremosa.demo</code> / <code>admin123</code>
+        <button type="button" class="btn btn-ghost btn-block" id="btnDemoAdmin">Entrar como admin demo</button>
+      </div>
+
+      <a class="back-link" href="./index.html">← Volver a la tienda</a>
+    </div>
+  </div>
+
+  <!-- APLICACIÓN ADMIN -->
+  <div class="admin-app" id="adminApp" hidden>
+    <aside class="admin-sidebar" id="adminSidebar" aria-label="Menú del panel">
+      <a class="brand admin-brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">🍦</span>
+        <span class="brand-text"><strong>Cremosa</strong><small>administración</small></span>
+      </a>
+
+      <nav class="admin-nav">
+        <button type="button" data-view="resumen" class="is-active"><span aria-hidden="true">📊</span> Resumen</button>
+        <button type="button" data-view="pedidos"><span aria-hidden="true">🧾</span> Registro de ventas</button>
+        <button type="button" data-view="inventario"><span aria-hidden="true">📦</span> Inventario</button>
+        <button type="button" data-view="productos"><span aria-hidden="true">🍨</span> Productos</button>
+        <button type="button" data-view="gastos"><span aria-hidden="true">💸</span> Gastos</button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="admin-user">
+          <span class="avatar" aria-hidden="true">🍦</span>
+          <div>
+            <strong id="adminUserName">Administrador</strong>
+            <small id="adminUserEmail">admin@cremosa.demo</small>
+          </div>
+        </div>
+        <button type="button" class="btn btn-ghost btn-block" id="btnAdminLogout">Cerrar sesión</button>
+        <a class="sidebar-link" href="./index.html">← Ver la tienda</a>
+      </div>
+    </aside>
+    <div class="admin-scrim" id="adminScrim" hidden></div>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <button type="button" class="icon-btn admin-menu-btn" id="adminMenuBtn" aria-label="Abrir menú">☰</button>
+        <div class="admin-title">
+          <h1 id="viewTitle">Resumen general</h1>
+          <p id="viewSubtitle">Así va tu heladería hoy.</p>
+        </div>
+        <div class="admin-top-actions">
+          <span class="conn-badge demo" id="connBadge">Modo demo local</span>
+          <button type="button" class="btn btn-ghost" id="btnRefrescar">Actualizar</button>
+        </div>
+      </header>
+
+      <main class="admin-content">
+        <!-- RESUMEN -->
+        <section data-panel="resumen">
+          <div class="stat-grid">
+            <article class="stat-card stat-highlight">
+              <span>Ventas de hoy</span>
+              <strong id="statVentasHoy">—</strong>
+              <small id="statPedidosHoy">0 pedidos hoy</small>
+            </article>
+            <article class="stat-card">
+              <span>Ingresos del mes</span>
+              <strong id="statIngresos">—</strong>
+              <small id="statIngresosDetalle">—</small>
+            </article>
+            <article class="stat-card">
+              <span>Costo de productos</span>
+              <strong id="statCosto">—</strong>
+              <small id="statCostoDetalle">—</small>
+            </article>
+            <article class="stat-card">
+              <span>Ganancia bruta</span>
+              <strong id="statGanancia">—</strong>
+              <small id="statGananciaDetalle">Ingresos menos costo</small>
+            </article>
+            <article class="stat-card stat-danger">
+              <span>Pérdidas del mes</span>
+              <strong id="statPerdidas">—</strong>
+              <small id="statPerdidasDetalle">Gastos + mermas</small>
+            </article>
+            <article class="stat-card stat-accent">
+              <span>Ganancia neta</span>
+              <strong id="statNeta">—</strong>
+              <small id="statNetaDetalle">—</small>
+            </article>
+            <article class="stat-card">
+              <span>Valor del inventario</span>
+              <strong id="statInventario">—</strong>
+              <small id="statInventarioDetalle">—</small>
+            </article>
+          </div>
+
+          <div class="grid-2">
+            <article class="panel">
+              <header class="panel-head">
+                <div><h2>Ventas de los últimos 7 días</h2><p>Ingresos diarios sin pedidos cancelados.</p></div>
+              </header>
+              <div class="chart" id="chartVentas"></div>
+            </article>
+
+            <article class="panel">
+              <header class="panel-head">
+                <div><h2>Resumen del mes</h2><p>Cómo se forma tu ganancia.</p></div>
+              </header>
+              <ul class="breakdown" id="resumenMes"></ul>
+            </article>
+          </div>
+
+          <div class="grid-2">
+            <article class="panel">
+              <header class="panel-head">
+                <div><h2>Stock bajo</h2><p>Productos en o por debajo del mínimo.</p></div>
+                <button type="button" class="link-btn" data-goto="inventario">Ver inventario</button>
+              </header>
+              <div class="mini-list" id="stockBajo"></div>
+            </article>
+
+            <article class="panel">
+              <header class="panel-head">
+                <div><h2>Más vendidos</h2><p>Ranking de este mes por unidades.</p></div>
+              </header>
+              <div class="top-list" id="topProductos"></div>
+            </article>
+          </div>
+
+          <article class="panel">
+            <header class="panel-head">
+              <div><h2>Últimos pedidos</h2><p>Los cinco movimientos más recientes.</p></div>
+              <button type="button" class="link-btn" data-goto="pedidos">Ver todos</button>
+            </header>
+            <div class="mini-list" id="ultimosPedidos"></div>
+          </article>
+        </section>
+
+        <!-- PEDIDOS -->
+        <section data-panel="pedidos" hidden>
+          <article class="panel">
+            <header class="panel-head">
+              <div><h2>Registro de ventas</h2><p class="table-meta" id="pedidosCount">0 pedidos</p></div>
+            </header>
+
+            <div class="toolbar">
+              <input type="search" id="filtroPedido" placeholder="Buscar código, cliente o correo…" aria-label="Buscar pedido">
+              <select id="filtroEstado" aria-label="Filtrar por estado">
+                <option value="todos">Todos los estados</option>
+                <option value="pendiente">Pendientes</option>
+                <option value="preparando">Preparando</option>
+                <option value="entregado">Entregados</option>
+                <option value="cancelado">Cancelados</option>
+              </select>
+              <input type="date" id="filtroDesde" aria-label="Desde">
+              <input type="date" id="filtroHasta" aria-label="Hasta">
+              <button type="button" class="btn btn-ghost" id="btnLimpiarFiltros">Limpiar</button>
+              <button type="button" class="btn btn-primary" id="btnExportar">Exportar CSV</button>
+            </div>
+
+            <div class="table-wrap" id="tablaPedidos"></div>
+          </article>
+        </section>
+
+        <!-- INVENTARIO -->
+        <section data-panel="inventario" hidden>
+          <article class="panel">
+            <header class="panel-head">
+              <div><h2>Stock actual</h2><p>Valores calculados con el costo de cada producto.</p></div>
+              <button type="button" class="btn btn-primary" id="btnMovimiento">+ Registrar movimiento</button>
+            </header>
+            <div class="table-wrap" id="tablaInventario"></div>
+          </article>
+
+          <article class="panel">
+            <header class="panel-head">
+              <div><h2>Historial de movimientos</h2><p>Últimos 80 movimientos registrados.</p></div>
+            </header>
+            <div class="table-wrap" id="tablaMovimientos"></div>
+          </article>
+        </section>
+
+        <!-- PRODUCTOS -->
+        <section data-panel="productos" hidden>
+          <article class="panel">
+            <header class="panel-head">
+              <div><h2>Catálogo</h2><p>Precios, costos, fotos y visibilidad en la tienda.</p></div>
+              <button type="button" class="btn btn-primary" id="btnNuevoProducto">+ Nuevo producto</button>
+            </header>
+            <div class="table-wrap" id="tablaProductos"></div>
+          </article>
+        </section>
+
+        <!-- GASTOS -->
+        <section data-panel="gastos" hidden>
+          <article class="panel">
+            <header class="panel-head">
+              <div><h2>Gastos operativos</h2><p>Insumos, servicios y otros costos que afectan tu ganancia neta.</p></div>
+              <button type="button" class="btn btn-primary" id="btnNuevoGasto">+ Registrar gasto</button>
+            </header>
+            <div class="mini-stats" id="gastosResumen"></div>
+            <div class="table-wrap" id="tablaGastos"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal producto -->
+  <div class="modal" id="productoModal" hidden>
+    <div class="modal-card modal-md" role="dialog" aria-modal="true" aria-labelledby="productoModalTitle">
+      <button type="button" class="close-btn" data-close aria-label="Cerrar">×</button>
+      <h2 id="productoModalTitle">Nuevo producto</h2>
+
+      <form id="productoForm" class="form">
+        <input type="hidden" id="prodId">
+        <input type="hidden" id="prodImagenUrl">
+        <div class="form-row">
+          <label>Nombre del producto
+            <input type="text" id="prodNombre" maxlength="80" required placeholder="Copa de fresa">
+          </label>
+          <label>Categoría
+            <select id="prodCategoria"></select>
+          </label>
+        </div>
+
+        <label>Descripción corta
+          <textarea id="prodDescripcion" rows="2" maxlength="220" placeholder="Una descripción apetitosa para la tarjeta."></textarea>
+        </label>
+
+        <label>Ingredientes / lo que lleva
+          <textarea id="prodIngredientes" rows="2" maxlength="220" placeholder="Leche, crema, fresas, azúcar…"></textarea>
+        </label>
+
+        <div class="form-row-3">
+          <label>Precio de venta (Bs)
+            <input type="number" id="prodPrecio" min="0" step="0.5" required>
+          </label>
+          <label>Costo (Bs)
+            <input type="number" id="prodCosto" min="0" step="0.1" required>
+          </label>
+          <label>Stock actual
+            <input type="number" id="prodStock" min="0" step="1" required>
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label>Stock mínimo (alerta)
+            <input type="number" id="prodStockMin" min="0" step="1" value="5">
+          </label>
+          <label>Emoji (si no subes foto)
+            <input type="text" id="prodEmoji" maxlength="8" placeholder="🍦">
+          </label>
+        </div>
+
+        <div class="upload-box">
+          <div class="upload-preview" id="prodPreview"><span>🍦</span></div>
+          <div class="upload-info">
+            <label class="btn btn-ghost upload-btn">
+              Subir foto
+              <input type="file" id="prodImagen" accept="image/*" hidden>
+            </label>
+            <button type="button" class="btn btn-ghost" id="prodQuitarImagen">Quitar foto</button>
+            <p class="hint">JPG, PNG o WebP. Se optimiza automáticamente para que cargue rápido en celulares.</p>
+          </div>
+        </div>
+
+        <label class="switch-row">
+          <input type="checkbox" id="prodActivo" checked>
+          <span>Producto visible en la tienda</span>
+        </label>
+
+        <p class="form-error" id="prodError" role="alert"></p>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close>Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="prodGuardar">Guardar producto</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal stock -->
+  <div class="modal" id="stockModal" hidden>
+    <div class="modal-card modal-sm" role="dialog" aria-modal="true" aria-labelledby="stockModalTitle">
+      <button type="button" class="close-btn" data-close aria-label="Cerrar">×</button>
+      <h2 id="stockModalTitle">Movimiento de inventario</h2>
+      <p class="hint">Registra entradas, mermas o ajustes. Todo queda en el historial.</p>
+
+      <form id="stockForm" class="form">
+        <label>Producto
+          <select id="stockProducto" required></select>
+        </label>
+        <div class="form-row">
+          <label>Tipo de movimiento
+            <select id="stockTipo">
+              <option value="entrada">Entrada (suma stock)</option>
+              <option value="merma">Merma (pérdida)</option>
+              <option value="ajuste">Ajuste manual (resta)</option>
+            </select>
+          </label>
+          <label>Cantidad
+            <input type="number" id="stockCantidad" min="1" step="1" value="1" required>
+          </label>
+        </div>
+        <label>Motivo (opcional)
+          <input type="text" id="stockMotivo" maxlength="140" placeholder="Compra a proveedor, producto vencido…">
+        </label>
+        <p class="hint" id="stockAyuda"></p>
+        <p class="form-error" id="stockError" role="alert"></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close>Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="stockGuardar">Guardar movimiento</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal detalle de pedido -->
+  <div class="modal" id="pedidoModal" hidden>
+    <div class="modal-card modal-md" id="pedidoDetalle" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <!-- Modal gasto -->
+  <div class="modal" id="gastoModal" hidden>
+    <div class="modal-card modal-sm" role="dialog" aria-modal="true" aria-labelledby="gastoTitle">
+      <button type="button" class="close-btn" data-close aria-label="Cerrar">×</button>
+      <h2 id="gastoTitle">Registrar gasto</h2>
+      <p class="hint">Los gastos se descuentan de la ganancia bruta para obtener la ganancia neta.</p>
+
+      <form id="gastoForm" class="form">
+        <label>Descripción
+          <input type="text" id="gastoDescripcion" maxlength="120" required placeholder="Compra de leche y crema">
+        </label>
+        <div class="form-row">
+          <label>Monto (Bs)
+            <input type="number" id="gastoMonto" min="0.01" step="0.5" required>
+          </label>
+          <label>Fecha
+            <input type="date" id="gastoFecha" required>
+          </label>
+        </div>
+        <label>Categoría
+          <select id="gastoCategoria">
+            <option value="Insumos">Insumos</option>
+            <option value="Servicios">Servicios</option>
+            <option value="Sueldos">Sueldos</option>
+            <option value="Marketing">Marketing</option>
+            <option value="Mantenimiento">Mantenimiento</option>
+            <option value="Otros">Otros</option>
+          </select>
+        </label>
+        <p class="form-error" id="gastoError" role="alert"></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close>Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="gastoGuardar">Guardar gasto</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay" hidden></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./js/config.js"></script>
+  <script src="./js/demo-data.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/ui.js"></script>
+  <script src="./js/admin.js"></script>
+</body>
+</html>

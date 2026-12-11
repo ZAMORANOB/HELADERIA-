@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Heladería Cremosa: helados artesanales, copas, malteadas y delivery. Pide en línea desde cualquier dispositivo.">
+  <meta name="theme-color" content="#FFF7EE">
+  <title>Heladería Cremosa · Helado artesanal a domicilio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%A6%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+
+  <!-- Aviso de modo demo (se oculta al conectar Supabase) -->
+  <div class="demo-banner" id="demoBanner" hidden>
+    <div class="container demo-banner-inner">
+      <p>
+        <strong>Modo demostración.</strong> Los datos se guardan solo en este navegador.
+        Para vender en línea, conecta Supabase siguiendo el README.
+        Prueba el <a href="./admin.html">panel de administración</a> con
+        <code>admin@cremosa.demo</code> / <code>admin123</code>.
+      </p>
+      <button type="button" class="demo-banner-close" id="demoBannerClose" aria-label="Cerrar aviso">×</button>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="./index.html" aria-label="Heladería Cremosa, inicio">
+        <span class="brand-mark" aria-hidden="true">🍦</span>
+        <span class="brand-text">
+          <strong id="negocioNombre">Heladería Cremosa</strong>
+          <small>artesanal · fresco</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
+        <a href="#menu">Sabores</a>
+        <a href="#como-pedir">Cómo pedir</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn hide-sm" id="btnMisPedidos">
+          <span aria-hidden="true">🧾</span>
+          <span class="account-label">Mis pedidos</span>
+        </button>
+
+        <div class="account-wrap">
+          <button type="button" class="icon-btn account-btn" id="btnCuenta" aria-haspopup="true" aria-expanded="false">
+            <span class="account-icon" aria-hidden="true">👤</span>
+            <span class="account-label">Ingresar</span>
+          </button>
+          <div class="account-pop" id="accountPop" hidden>
+            <p class="account-name" id="accountName">Invitado</p>
+            <p class="account-email" id="accountEmail">Inicia sesión para comprar</p>
+            <button type="button" id="popMisPedidos">🧾 Mis pedidos</button>
+            <a href="./admin.html" id="popAdmin" hidden>⚙️ Panel de administración</a>
+            <button type="button" id="popSalir">↩︎ Cerrar sesión</button>
+          </div>
+        </div>
+
+        <button type="button" class="cart-btn" id="btnCarrito" aria-label="Abrir carrito de compras">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L21 8H6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="10" cy="20.5" r="1.5" fill="currentColor"/>
+            <circle cx="18" cy="20.5" r="1.5" fill="currentColor"/>
+          </svg>
+          <span class="cart-count is-empty" id="cartCount">0</span>
+        </button>
+
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainNav">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> Hecho a mano cada mañana</span>
+          <h1>El antojo que <span class="text-rosa">derrite</span> sonrisas.</h1>
+          <p class="hero-lead">
+            Helados artesanales con leche fresca, fruta de temporada y chocolate de verdad.
+            Elige tus sabores, nosotros lo llevamos hasta tu puerta.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#menu">Ver sabores <span aria-hidden="true">🍦</span></a>
+            <a class="btn btn-ghost btn-lg" href="#como-pedir">Cómo pedir</a>
+          </div>
+          <ul class="hero-facts">
+            <li><strong>4.9 ★</strong><span>+320 reseñas</span></li>
+            <li><strong>30 min</strong><span>delivery promedio</span></li>
+            <li><strong>100%</strong><span>artesanal</span></li>
+          </ul>
+        </div>
+
+        <div class="hero-art reveal">
+          <span class="hero-blob" aria-hidden="true"></span>
+          <svg class="hero-svg" viewBox="0 0 460 520" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cono de helado artesanal con tres bolas y cereza">
+            <defs>
+              <linearGradient id="g-cone" x1="160" y1="330" x2="300" y2="500" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#F8CE84"/><stop offset="1" stop-color="#D28A3B"/>
+              </linearGradient>
+              <linearGradient id="g-pink" x1="160" y1="110" x2="300" y2="250" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FFC0D0"/><stop offset="1" stop-color="#EF6A8A"/>
+              </linearGradient>
+              <linearGradient id="g-cream" x1="150" y1="180" x2="310" y2="320" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FFF6DE"/><stop offset="1" stop-color="#F3D59A"/>
+              </linearGradient>
+              <linearGradient id="g-mint" x1="150" y1="260" x2="310" y2="400" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#B4ECDD"/><stop offset="1" stop-color="#4CBFA6"/>
+              </linearGradient>
+              <filter id="sombra-suave" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#3B2417" flood-opacity="0.16"/>
+              </filter>
+              <clipPath id="clip-cono">
+                <path d="M158 334 Q230 364 302 334 L242 476 Q230 502 218 476 Z"/>
+              </clipPath>
+            </defs>
+
+            <ellipse cx="230" cy="494" rx="128" ry="18" fill="#3B2417" opacity=".1"/>
+
+            <!-- Cono -->
+            <path d="M158 334 Q230 364 302 334 L242 476 Q230 502 218 476 Z" fill="url(#g-cone)" filter="url(#sombra-suave)"/>
+            <g clip-path="url(#clip-cono)" stroke="#B9772F" stroke-width="3" stroke-linecap="round" opacity=".55">
+              <path d="M150 350 L240 508"/>
+              <path d="M174 340 L264 496"/>
+              <path d="M198 334 L288 480"/>
+              <path d="M220 330 L310 460"/>
+              <path d="M144 394 L262 348"/>
+              <path d="M152 432 L278 382"/>
+              <path d="M164 470 L294 416"/>
+            </g>
+
+            <!-- Bolas -->
+            <circle cx="230" cy="318" r="80" fill="url(#g-mint)" filter="url(#sombra-suave)"/>
+            <circle cx="230" cy="248" r="77" fill="url(#g-cream)" filter="url(#sombra-suave)"/>
+            <circle cx="230" cy="180" r="70" fill="url(#g-pink)" filter="url(#sombra-suave)"/>
+
+            <!-- Brillos -->
+            <ellipse cx="196" cy="296" rx="16" ry="9" fill="#fff" opacity=".35" transform="rotate(-24 196 296)"/>
+            <ellipse cx="194" cy="226" rx="14" ry="8" fill="#fff" opacity=".5" transform="rotate(-24 194 226)"/>
+            <ellipse cx="198" cy="158" rx="12" ry="7" fill="#fff" opacity=".45" transform="rotate(-24 198 158)"/>
+
+            <!-- Carita -->
+            <circle cx="205" cy="242" r="7" fill="#3B2417"/>
+            <circle cx="255" cy="242" r="7" fill="#3B2417"/>
+            <circle cx="208" cy="239" r="2.2" fill="#fff"/>
+            <circle cx="258" cy="239" r="2.2" fill="#fff"/>
+            <path d="M211 264 Q230 281 249 264" stroke="#3B2417" stroke-width="7" stroke-linecap="round" fill="none"/>
+            <circle cx="184" cy="262" r="11" fill="#F58BA4" opacity=".65"/>
+            <circle cx="276" cy="262" r="11" fill="#F58BA4" opacity=".65"/>
+
+            <!-- Chispas -->
+            <g stroke-linecap="round" stroke-width="6">
+              <path d="M190 154 l10 -10" stroke="#FFC857"/>
+              <path d="M212 132 l4 -13" stroke="#4CBFA6"/>
+              <path d="M244 142 l11 -9" stroke="#ffd9e2"/>
+              <path d="M264 164 l12 -5" stroke="#FFC857"/>
+              <path d="M192 190 l-12 -4" stroke="#4CBFA6"/>
+              <path d="M270 196 l11 6" stroke="#ffd9e2"/>
+              <circle cx="228" cy="158" r="4" fill="#fff" opacity=".8"/>
+              <circle cx="252" cy="182" r="3" fill="#fff" opacity=".8"/>
+              <circle cx="204" cy="174" r="3" fill="#fff" opacity=".8"/>
+            </g>
+
+            <!-- Cereza -->
+            <path d="M232 100 Q244 80 260 84" stroke="#2A8F7D" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <circle cx="230" cy="108" r="15" fill="#D93A5B"/>
+            <circle cx="225" cy="103" r="4" fill="#fff" opacity=".55"/>
+          </svg>
+
+          <div class="hero-badge badge-a"><span aria-hidden="true">🍓</span> Ingredientes reales</div>
+          <div class="hero-badge badge-b"><span aria-hidden="true">★</span> 4.9 · +320 clientes</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENEFICIOS -->
+    <section class="benefits">
+      <div class="container benefits-grid">
+        <article class="benefit reveal">
+          <span class="benefit-icon" aria-hidden="true">🥛</span>
+          <div><h3>Ingredientes reales</h3><p>Leche fresca, fruta y cacao. Sin polvos ni atajos.</p></div>
+        </article>
+        <article class="benefit reveal">
+          <span class="benefit-icon" aria-hidden="true">🛵</span>
+          <div><h3>Delivery en 30 min</h3><p>Empacado en frío para que llegue perfecto.</p></div>
+        </article>
+        <article class="benefit reveal">
+          <span class="benefit-icon" aria-hidden="true">💳</span>
+          <div><h3>Pide sin complicarte</h3><p>Efectivo, QR o tarjeta. Tú eliges cómo pagar.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- MENÚ -->
+    <section class="section menu-section" id="menu">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Nuestro menú</span>
+            <h2>Elige tu favorito</h2>
+            <p>Doce sabores preparados en pequeños lotes. Cuando se acaban, se acaban.</p>
+          </div>
+          <div class="filters" id="filtros" aria-label="Filtrar por categoría"></div>
+        </div>
+
+        <div class="product-grid" id="productGrid" aria-live="polite"></div>
+
+        <div class="state-box empty" id="menuVacio" hidden>
+          <span class="state-icon">🍨</span>
+          <h3>No encontramos sabores en esta categoría</h3>
+          <p>Prueba con otra categoría o vuelve al menú completo.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CÓMO PEDIR -->
+    <section class="section steps-section" id="como-pedir">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">Así de fácil</span>
+          <h2>Pedir tu helado en 3 pasos</h2>
+          <p>No necesitas cuenta para mirar el menú. Solo para confirmar tu pedido.</p>
+        </div>
+        <div class="steps">
+          <article class="step reveal">
+            <span class="step-num">01</span>
+            <div class="step-icon" aria-hidden="true">🍨</div>
+            <h3>Elige tus sabores</h3>
+            <p>Agrega la cantidad que quieras al carrito y revisa tu pedido.</p>
+          </article>
+          <article class="step reveal">
+            <span class="step-num">02</span>
+            <div class="step-icon" aria-hidden="true">👤</div>
+            <h3>Crea tu cuenta</h3>
+            <p>Solo al finalizar: tu nombre, correo y teléfono. Tarda menos de un minuto.</p>
+          </article>
+          <article class="step reveal">
+            <span class="step-num">03</span>
+            <div class="step-icon" aria-hidden="true">🛵</div>
+            <h3>Recibe tu pedido</h3>
+            <p>Te contactamos por WhatsApp para coordinar la entrega y el pago.</p>
+          </article>
+        </div>
+        <p class="steps-note">
+          <span aria-hidden="true">🔒</span>
+          Tus datos se usan solo para gestionar tu pedido. Puedes pagar en efectivo, QR o tarjeta.
+        </p>
+      </div>
+    </section>
+
+    <!-- CONTACTO / CTA -->
+    <section class="section cta-section" id="contacto">
+      <div class="container">
+        <div class="cta-card reveal">
+          <span class="cta-emoji" aria-hidden="true">🍦</span>
+          <div class="cta-copy">
+            <span class="eyebrow light">¿Se te antojó?</span>
+            <h2>Tu helado favorito está a un clic.</h2>
+            <p>Pide desde tu celular, computadora o tablet. Delivery en Santa Cruz y recojo en tienda sin costo.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-light btn-lg" href="#menu">Pedir ahora</a>
+            <a class="btn btn-outline-light btn-lg" id="linkWhatsApp" href="https://wa.me/59170000000" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="./index.html">
+          <span class="brand-mark" aria-hidden="true">🍦</span>
+          <span class="brand-text"><strong>Heladería Cremosa</strong><small>artesanal · fresco</small></span>
+        </a>
+        <p>Helado hecho con cariño, del freezer a tu puerta.</p>
+        <div class="socials">
+          <a id="linkInstagram" href="https://instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">Instagram</a>
+          <a id="linkFacebook" href="https://facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">Facebook</a>
+        </div>
+      </div>
+      <div>
+        <h4>Menú</h4>
+        <a href="#menu">Sabores</a>
+        <a href="#como-pedir">Cómo pedir</a>
+        <a href="#contacto">Contacto</a>
+        <a href="./admin.html">Administración</a>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <p id="negocioDireccion">Av. Principal #123, Santa Cruz</p>
+        <a id="negocioTelefono" href="tel:+59170000000">+591 700 00000</a>
+        <a id="negocioEmail" href="mailto:hola@heladeriacremosa.com">hola@heladeriacremosa.com</a>
+      </div>
+      <div>
+        <h4>Horario</h4>
+        <p id="negocioHorario">Lun a dom · 12:00 a 22:00</p>
+        <p>Delivery con costo adicional.<br>Recojo en tienda sin costo.</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="negocioAnio">2026</span> Heladería Cremosa. Todos los derechos reservados.</p>
+      <p>Hecho con 🍦 y mucho cariño.</p>
+    </div>
+  </footer>
+
+  <!-- Overlay compartido -->
+  <div class="overlay" id="overlay" hidden></div>
+
+  <!-- Carrito lateral -->
+  <aside class="drawer" id="cartDrawer" aria-hidden="true" aria-labelledby="cartTitle">
+    <div class="drawer-head">
+      <div>
+        <span class="eyebrow">Tu pedido</span>
+        <h2 id="cartTitle">Carrito</h2>
+      </div>
+      <button type="button" class="close-btn" id="cartClose" aria-label="Cerrar carrito">×</button>
+    </div>
+    <div class="drawer-body" id="cartItems"></div>
+    <div class="drawer-foot">
+      <div class="cart-total-row">
+        <span>Subtotal</span>
+        <strong id="cartSubtotal">Bs 0,00</strong>
+      </div>
+      <p class="cart-note" id="cartDeliveryNote">Delivery Bs 5,00 · Gratis si recoges en tienda.</p>
+      <button type="button" class="btn btn-primary btn-block btn-lg" id="btnCheckout">Finalizar pedido</button>
+      <button type="button" class="btn btn-ghost btn-block" id="btnSeguir">Seguir eligiendo</button>
+      <p class="cart-login-note">Si aún no tienes cuenta, te la pediremos al finalizar.</p>
+    </div>
+  </aside>
+
+  <!-- Modal de cuenta -->
+  <div class="modal" id="authModal" hidden>
+    <div class="modal-card modal-sm" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <button type="button" class="close-btn" data-close aria-label="Cerrar">×</button>
+      <div class="auth-head">
+        <span class="auth-emoji" aria-hidden="true">🍦</span>
+        <h2 id="authTitle">Bienvenido a Cremosa</h2>
+        <p id="authSubtitle">Ingresa para ver tus pedidos y comprar más rápido.</p>
+      </div>
+
+      <p class="auth-aviso" id="authPedidoAviso" hidden>
+        <span aria-hidden="true">🛒</span> Tu carrito está listo. Solo falta identificarte para confirmar el pedido.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="Ingresar o crear cuenta">
+        <button type="button" data-auth-tab="login" class="is-active" role="tab" aria-selected="true">Ingresar</button>
+        <button type="button" data-auth-tab="registro" role="tab" aria-selected="false">Crear cuenta</button>
+      </div>
+
+      <form id="loginForm" class="form">
+        <label>Correo electrónico
+          <input type="email" id="loginEmail" autocomplete="email" placeholder="tu@correo.com" required>
+        </label>
+        <label>Contraseña
+          <input type="password" id="loginPassword" autocomplete="current-password" placeholder="Mínimo 6 caracteres" minlength="6" required>
+        </label>
+        <p class="form-error" id="loginError" role="alert"></p>
+        <button type="submit" class="btn btn-primary btn-block btn-lg" id="loginSubmit">Ingresar</button>
+      </form>
+
+      <form id="registroForm" class="form" hidden>
+        <label>Nombre completo
+          <input type="text" id="regNombre" autocomplete="name" placeholder="Ana Pérez" maxlength="80" required>
+        </label>
+        <label>Teléfono / WhatsApp
+          <input type="tel" id="regTelefono" autocomplete="tel" placeholder="+591 700 00000" maxlength="30" required>
+        </label>
+        <label>Correo electrónico
+          <input type="email" id="regEmail" autocomplete="email" placeholder="tu@correo.com" required>
+        </label>
+        <label>Contraseña
+          <input type="password" id="regPassword" autocomplete="new-password" placeholder="Mínimo 6 caracteres" minlength="6" required>
+        </label>
+        <p class="form-error" id="registroError" role="alert"></p>
+        <button type="submit" class="btn btn-primary btn-block btn-lg" id="regSubmit">Crear mi cuenta</button>
+        <p class="hint">Al crear tu cuenta aceptas que usemos tus datos para gestionar tus pedidos.</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal de checkout -->
+  <div class="modal" id="checkoutModal" hidden>
+    <div class="modal-card modal-md" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <button type="button" class="close-btn" data-close aria-label="Cerrar">×</button>
+      <span class="eyebrow">Último paso</span>
+      <h2 id="checkoutTitle">Finalizar pedido</h2>
+
+      <div class="checkout-layout">
+        <form id="checkoutForm" class="form checkout-form">
+          <h3>Datos de contacto</h3>
+          <div class="form-row">
+            <label>Nombre completo
+              <input type="text" id="checkNombre" maxlength="80" required>
+            </label>
+            <label>Teléfono / WhatsApp
+              <input type="tel" id="checkTelefono" maxlength="30" required>
+            </label>
+          </div>
+          <label>Correo electrónico
+            <input type="email" id="checkEmail" readonly class="input-readonly">
+          </label>
+
+          <h3>Entrega</h3>
+          <div class="form-row">
+            <label>¿Cómo lo recibes?
+              <select id="checkEntrega">
+                <option value="delivery">Delivery a domicilio (+ Bs 5,00)</option>
+                <option value="pickup">Recojo en tienda (sin costo)</option>
+              </select>
+            </label>
+            <label>Método de pago
+              <select id="checkPago">
+                <option value="efectivo">Efectivo</option>
+                <option value="qr">QR</option>
+                <option value="tarjeta">Tarjeta</option>
+              </select>
+            </label>
+          </div>
+          <div id="checkDireccionWrap">
+            <label>Dirección de entrega
+              <textarea id="checkDireccion" rows="2" placeholder="Calle, número de casa, referencia…" maxlength="160"></textarea>
+            </label>
+          </div>
+          <p class="hint" id="checkPagoNota">Paga al recibir tu pedido.</p>
+          <label>Notas para el pedido (opcional)
+            <textarea id="checkNotas" rows="2" placeholder="Sin maní, tocar el timbre dos veces…" maxlength="200"></textarea>
+          </label>
+
+          <p class="form-error" id="checkoutError" role="alert"></p>
+          <button type="submit" class="btn btn-primary btn-block btn-lg" id="checkoutSubmit">Confirmar pedido</button>
+        </form>
+
+        <aside class="checkout-summary">
+          <h3>Resumen del pedido</h3>
+          <ul class="checkout-list" id="checkoutResumen"></ul>
+          <div class="summary-lines">
+            <div><span>Subtotal</span><strong id="checkSubtotal">—</strong></div>
+            <div><span>Envío</span><strong id="checkEnvio">—</strong></div>
+            <div class="total"><span>Total</span><strong id="checkTotal">—</strong></div>
+          </div>
+          <p class="hint">Tu pedido queda registrado y el equipo de Cremosa te contacta para coordinar la entrega.</p>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal mis pedidos -->
+  <div class="modal" id="ordersModal" hidden>
+    <div class="modal-card modal-md" role="dialog" aria-modal="true" aria-labelledby="ordersTitle">
+      <button type="button" class="close-btn" data-close aria-label="Cerrar">×</button>
+      <span class="eyebrow">Tu historial</span>
+      <h2 id="ordersTitle">Mis pedidos</h2>
+      <div class="orders-list" id="ordersList"></div>
+    </div>
+  </div>
+
+  <!-- Modal de éxito -->
+  <div class="modal" id="successModal" hidden>
+    <div class="modal-card modal-sm success-card" id="successContent"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./js/config.js"></script>
+  <script src="./js/demo-data.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/ui.js"></script>
+  <script src="./js/store.js"></script>
+</body>
+</html>
